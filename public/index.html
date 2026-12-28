@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="하루 한 문장, 매일 쌓이는 생각. 나만의 명언 기록 아카이브.">
+  <title>오늘의 한 문장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="오늘의 한 문장 홈"><span class="brand-mark">✳</span> 오늘의 한 문장</a>
+      <nav><a href="#calendar">명언 달력</a><a href="#archive">명언 모음</a><button class="text-button" id="adminOpen">관리자</button></nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> 매일 쌓이는 나의 생각</div>
+        <h1>하루 한 문장,<br><em>매일 쌓이는 생각.</em></h1>
+        <p>오늘 마음에 머문 문장을 기록해 보세요.<br>시간이 지나면 그 문장들이 나를 보여줄 거예요.</p>
+        <a class="primary-link" href="#calendar">명언 달력 둘러보기 <span>↘</span></a>
+        
+      </section>
+
+      <section class="today-card" id="featured">
+        <div class="section-kicker">오늘의 문장 <span id="todayLabel"></span></div>
+        <div class="featured-content" id="featuredContent">
+          <div class="empty-feature"><span>“</span><p>오늘의 문장을 기다리고 있어요.</p><small>첫 번째 기록을 남겨보세요.</small></div>
+        </div>
+      </section>
+
+      <section class="calendar-section" id="calendar">
+        <div class="section-heading">
+          <div><div class="eyebrow">나의 기록</div><h2>명언 달력</h2><p>하루하루 쌓인 문장을 날짜별로 살펴보세요.</p></div>
+          <div class="month-control"><button id="prevMonth" aria-label="이전 달">←</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="다음 달">→</button></div>
+        </div>
+        <div class="calendar-card">
+          <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-legend"><span><i></i> 문장이 기록된 날</span><span id="monthCount">이번 달 0개의 기록</span></div>
+        </div>
+        <article class="selected-entry" id="selectedEntry"><div class="selected-placeholder">달력에서 날짜를 선택하면 그날의 기록이 여기에 표시됩니다.</div></article>
+      </section>
+
+      <section class="archive-section" id="archive">
+        <div class="section-heading compact"><div><div class="eyebrow">차곡차곡 모인 문장</div><h2>나의 명언 모음</h2><p>기록한 문장들을 한곳에서 다시 만나요.</p></div><div class="archive-total" id="totalCount">0 <small>개 기록</small></div></div>
+        <div class="archive-tools"><input id="searchInput" type="search" placeholder="명언이나 작가 이름 검색하기"><select id="sortSelect" aria-label="정렬"><option value="new">최신순</option><option value="old">오래된순</option></select></div>
+        <div class="archive-list" id="archiveList"><div class="archive-empty">아직 기록된 문장이 없습니다.</div></div>
+      </section>
+    </main>
+    <footer><span>오늘의 한 문장</span><p>하루 한 문장씩, 나의 생각을 기록합니다.</p><small>© 2026 오늘의 한 문장</small></footer>
+  </div>
+
+  <dialog id="adminDialog" class="modal">
+    <form method="dialog" class="modal-head"><div><div class="eyebrow">기록 관리</div><h3>관리자 페이지</h3></div><button class="close-button" aria-label="닫기">×</button></form>
+    <div id="loginPanel">
+      <p class="modal-intro">기록을 작성하려면 관리자 비밀번호를 입력해 주세요.</p>
+      <label>관리자 비밀번호<input type="password" id="adminPassword" autocomplete="current-password" placeholder="관리자 비밀번호 입력"></label>
+      <button class="solid-button full" id="loginButton">로그인</button>
+    </div>
+    <div id="editorPanel" hidden>
+      <div class="editor-top"><p>오늘의 문장을 기록하거나 지난 기록을 수정할 수 있어요.</p><button class="text-button" id="logoutButton">로그아웃</button></div>
+      <label>날짜<input type="date" id="entryDate"></label>
+      <label>명언<textarea id="entryContent" rows="3" maxlength="2000" placeholder="오늘 마음에 남은 명언을 적어주세요."></textarea></label>
+      <label>작가 / 출처<input id="entryAuthor" maxlength="120" placeholder="예: 김수영, 출처 미상"></label>
+      <label>나의 생각<textarea id="entryReflection" rows="3" placeholder="이 문장이 오늘 나에게 어떤 의미였나요?"></textarea></label>
+      <label class="check-label"><input type="checkbox" id="entryFeatured"> 오늘의 문장으로 소개하기</label>
+      <div class="editor-actions"><button class="outline-button" id="deleteButton" hidden>이 기록 삭제</button><button class="solid-button" id="saveButton">기록 저장하기</button></div>
+      <p class="form-message" id="formMessage" role="status"></p>
+    </div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
