@@ -108,7 +108,7 @@ export default {
       stmt += " ORDER BY quote_date DESC, id DESC";
       const result = await env.DB.prepare(stmt).bind(...params).all();
       return json({ quotes: result.results || [] }, 200, {
-        "cache-control": "public, max-age=30"
+        "cache-control": "no-store"
       });
     }
 
@@ -120,7 +120,7 @@ export default {
       const content = String(body.content || "").trim();
       const author = String(body.author || "").trim();
       const reflection = String(body.reflection || "").trim();
-      const parsedDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
+      const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
       if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date ||
           !content || content.length > 2000 || author.length > 120 || reflection.length > 5000) {
         return json({ error: "날짜와 입력 내용을 확인해 주세요. 명언은 2,000자, 작가는 120자, 나의 생각은 5,000자 이내로 입력해 주세요." }, 400);

@@ -4,7 +4,7 @@ let viewYear = now.getFullYear(), viewMonth = now.getMonth(), quotes = [], selec
 function localDate(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`;}
 function escapeHtml(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dateLabel(v){const [y,m,d]=v.split("-").map(Number);return `${y}년 ${m}월 ${d}일`;}
-async function api(path,options={}){const r=await fetch(path,{credentials:"same-origin",headers:{"content-type":"application/json",...(options.headers||{})},...options});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"요청을 처리하지 못했습니다.");return d;}
+async function api(path,options={}){const r=await fetch(path,{cache:"no-store",credentials:"same-origin",headers:{"content-type":"application/json",...(options.headers||{})},...options});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"요청을 처리하지 못했습니다.");return d;}
 async function loadQuotes(){try{const d=await api("/api/quotes");quotes=d.quotes||[];renderAll();}catch(e){$("archiveList").innerHTML='<div class="archive-empty">기록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';}}
 function renderAll(){renderCalendar();renderFeatured();renderSelected();renderArchive();}
 function renderFeatured(){
