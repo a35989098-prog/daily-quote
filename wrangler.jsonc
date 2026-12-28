@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "daily-quote-db",
-      "database_id": "0eda9303-2348-40ca-9c24-856f7d90b984"
+      "database_id": "0eda9303-2348-40ca-9c24-856f7d90b984",
       "migrations_dir": "migrations"
     }
   ]
