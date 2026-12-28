@@ -34,6 +34,20 @@
         </div>
       </section>
 
+      <section class="write-section" id="write">
+        <div class="section-heading">
+          <div><div class="eyebrow">누구나 남길 수 있는 기록</div><h2>오늘의 문장 기록하기</h2><p>마음에 남은 문장을 이곳에 나눠주세요. 같은 날짜에도 여러 기록을 남길 수 있어요.</p></div>
+        </div>
+        <form id="publicQuoteForm" class="write-card">
+          <label>날짜<input type="date" id="publicDate" required></label>
+          <label>오늘의 명언<textarea id="publicContent" rows="3" maxlength="2000" placeholder="오늘 기억하고 싶은 문장을 적어주세요." required></textarea></label>
+          <label>작가 / 출처<input id="publicAuthor" maxlength="120" placeholder="예: 김수영, 출처 미상"></label>
+          <label>나의 생각<textarea id="publicReflection" rows="3" maxlength="5000" placeholder="이 문장이 마음에 남은 이유를 적어보세요."></textarea></label>
+          <input class="website-trap" type="text" id="publicWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="write-submit-row"><p id="publicFormMessage" class="form-message" role="status">작성한 문장은 공개되어 누구나 볼 수 있습니다.</p><button class="solid-button" type="submit" id="publicSaveButton">명언 저장하기</button></div>
+        </form>
+      </section>
+
       <section class="calendar-section" id="calendar">
         <div class="section-heading">
           <div><div class="eyebrow">나의 기록</div><h2>명언 달력</h2><p>하루하루 쌓인 문장을 날짜별로 살펴보세요.</p></div>
@@ -59,7 +73,7 @@
   <dialog id="adminDialog" class="modal">
     <form method="dialog" class="modal-head"><div><div class="eyebrow">기록 관리</div><h3>관리자 페이지</h3></div><button class="close-button" aria-label="닫기">×</button></form>
     <div id="loginPanel">
-      <p class="modal-intro">기록을 작성하려면 관리자 비밀번호를 입력해 주세요.</p>
+      <p class="modal-intro">관리자 기능은 기록 관리용입니다. 누구나 작성할 수 있는 입력란은 메인 화면에 있습니다.</p>
       <label>관리자 비밀번호<input type="password" id="adminPassword" autocomplete="current-password" placeholder="관리자 비밀번호 입력"></label>
       <button class="solid-button full" id="loginButton">로그인</button>
     </div>

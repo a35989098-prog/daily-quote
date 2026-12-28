@@ -59,3 +59,9 @@ npx wrangler d1 migrations apply daily-quote-db --local
 npm run dev
 ```
 로컬에서는 `ADMIN_PASSWORD`와 `SESSION_SECRET`을 `.dev.vars`에 넣어 테스트할 수 있습니다. `.dev.vars`는 절대 GitHub에 올리지 마세요.
+
+## 공개 작성 기능 업데이트
+- 메인 화면에서 누구나 명언을 등록할 수 있습니다.
+- 날짜별 여러 기록을 허용하도록 D1 데이터베이스 마이그레이션이 필요합니다.
+- 기존 기록은 마이그레이션 시 보존됩니다.
+- 공개 작성은 비밀번호 없이 작동하므로 스팸이나 부적절한 입력이 들어올 수 있습니다.

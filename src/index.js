@@ -105,7 +105,7 @@ export default {
         stmt += " WHERE quote_date BETWEEN ? AND ?";
         params.push(from, to);
       }
-      stmt += " ORDER BY quote_date DESC";
+      stmt += " ORDER BY quote_date DESC, id DESC";
       const result = await env.DB.prepare(stmt).bind(...params).all();
       return json({ quotes: result.results || [] }, 200, {
         "cache-control": "public, max-age=30"
@@ -113,28 +113,26 @@ export default {
     }
 
     if (path === "/api/quotes" && request.method === "POST") {
-      if (!(await requireAdmin(request, env))) return json({ error: "관리자 로그인이 필요합니다." }, 401);
       const body = await request.json().catch(() => ({}));
+      if (String(body.website || "").trim()) return json({ ok: true });
+
       const date = String(body.quote_date || "");
       const content = String(body.content || "").trim();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !content || content.length > 2000) {
-        return json({ error: "날짜와 명언을 확인해 주세요. 명언은 2,000자 이내입니다." }, 400);
+      const author = String(body.author || "").trim();
+      const reflection = String(body.reflection || "").trim();
+      const parsedDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
+      if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date ||
+          !content || content.length > 2000 || author.length > 120 || reflection.length > 5000) {
+        return json({ error: "날짜와 입력 내용을 확인해 주세요. 명언은 2,000자, 작가는 120자, 나의 생각은 5,000자 이내로 입력해 주세요." }, 400);
       }
       try {
         await env.DB.prepare(
           `INSERT INTO quotes (quote_date, content, author, reflection, is_featured)
-           VALUES (?, ?, ?, ?, ?)
-           ON CONFLICT(quote_date) DO UPDATE SET
-             content=excluded.content, author=excluded.author,
-             reflection=excluded.reflection, is_featured=excluded.is_featured,
-             updated_at=CURRENT_TIMESTAMP`
-        ).bind(
-          date, content, String(body.author || "").slice(0, 120),
-          String(body.reflection || "").slice(0, 5000), body.is_featured ? 1 : 0
-        ).run();
+           VALUES (?, ?, ?, ?, 0)`
+        ).bind(date, content, author, reflection).run();
         return json({ ok: true });
       } catch {
-        return json({ error: "저장 중 오류가 발생했습니다." }, 500);
+        return json({ error: "저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요." }, 500);
       }
     }
 
